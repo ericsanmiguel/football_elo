@@ -142,12 +142,6 @@ function initGender() {
     document.querySelectorAll('.gender-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.gender === gender);
     });
-    updateGenderNav(gender);
-}
-
-function updateGenderNav(gender) {
-    const wcLink = document.querySelector('[data-route="worldcup"]');
-    if (wcLink) wcLink.style.display = gender === 'men' ? '' : 'none';
 }
 
 document.getElementById('gender-toggle')?.addEventListener('click', (e) => {
@@ -159,7 +153,6 @@ document.getElementById('gender-toggle')?.addEventListener('click', (e) => {
     document.querySelectorAll('.gender-btn').forEach(b => {
         b.classList.toggle('active', b.dataset.gender === gender);
     });
-    updateGenderNav(gender);
     // Each World Cup page belongs to one gender; switching away goes to rankings
     if ((gender !== 'men' && window.location.hash === '#/worldcup')
         || (gender !== 'women' && window.location.hash === '#/worldcup2027')) {

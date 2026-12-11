@@ -5,7 +5,7 @@
  * worldcup_archive/ and opens on the pre-tournament predictions.
  */
 
-import { getTeamFlags } from './data.js';
+import { getTeamFlags, getGender, setGender } from './data.js';
 import { el, flagImg } from './utils.js';
 import { renderBracketBuilder } from './bracket.js';
 
@@ -31,6 +31,13 @@ function loadSnapshot(file) {
 }
 
 export async function render(container) {
+    // A men's tournament: team links must open the men's team pages.
+    if (getGender() !== 'men') {
+        setGender('men');
+        document.querySelectorAll('.gender-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.gender === 'men');
+        });
+    }
     container.innerHTML = '<div class="loading">Loading World Cup data...</div>';
 
     const [flags, archIdx] = await Promise.all([

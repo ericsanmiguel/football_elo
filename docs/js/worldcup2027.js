@@ -25,8 +25,6 @@ export async function render(container) {
         document.querySelectorAll('.gender-btn').forEach(b => {
             b.classList.toggle('active', b.dataset.gender === 'women');
         });
-        const archive = document.querySelector('[data-route="worldcup"]');
-        if (archive) archive.style.display = 'none';  // men's archive link
     }
     container.innerHTML = '<div class="loading">Loading World Cup data...</div>';
     [flags, data] = await Promise.all([
