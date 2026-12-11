@@ -7,6 +7,7 @@ import { render as renderTeam } from './team.js';
 import { render as renderCompare } from './compare.js';
 import { render as renderHistory } from './history.js';
 import { render as renderWorldCup } from './worldcup.js';
+import { render as renderWorldCup2027 } from './worldcup2027.js';
 import { render as renderPredict } from './predict.js';
 import { render as renderMethodology } from './methodology.js';
 
@@ -19,6 +20,7 @@ const routes = [
     { pattern: /^#\/compare$/, handler: () => renderCompare(app) },
     { pattern: /^#\/history$/, handler: () => renderHistory(app) },
     { pattern: /^#\/worldcup$/, handler: () => renderWorldCup(app) },
+    { pattern: /^#\/worldcup2027$/, handler: () => renderWorldCup2027(app) },
     { pattern: /^#\/predict$/, handler: () => renderPredict(app) },
     { pattern: /^#\/methodology$/, handler: () => renderMethodology(app) },
     { pattern: /^#\/$/, handler: () => renderRankings(app) },
@@ -33,6 +35,7 @@ function updateActiveNav() {
         else if (route === 'compare') isActive = hash.startsWith('#/compare');
         else if (route === 'history') isActive = hash.startsWith('#/history');
         else if (route === 'worldcup') isActive = hash === '#/worldcup';
+        else if (route === 'worldcup2027') isActive = hash === '#/worldcup2027';
         else if (route === 'predict') isActive = hash === '#/predict';
         else if (route === 'methodology') isActive = hash === '#/methodology';
         link.classList.toggle('active', isActive);
@@ -157,8 +160,9 @@ document.getElementById('gender-toggle')?.addEventListener('click', (e) => {
         b.classList.toggle('active', b.dataset.gender === gender);
     });
     updateGenderNav(gender);
-    // If switching away from men and on worldcup page, go to rankings
-    if (gender !== 'men' && window.location.hash === '#/worldcup') {
+    // Each World Cup page belongs to one gender; switching away goes to rankings
+    if ((gender !== 'men' && window.location.hash === '#/worldcup')
+        || (gender !== 'women' && window.location.hash === '#/worldcup2027')) {
         window.location.hash = '#/';
         return;
     }

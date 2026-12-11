@@ -84,7 +84,7 @@ TEAM_FLAGS = {
     "british-virgin-islands": "vg", "bulgaria": "bg", "burkina-faso": "bf",
     "burundi": "bi", "cambodia": "kh", "cameroon": "cm", "canada": "ca",
     "cape-verde": "cv", "cayman-islands": "ky", "central-african-republic": "cf",
-    "chad": "td", "chile": "cl", "china-pr": "cn", "colombia": "co",
+    "chad": "td", "chile": "cl", "china": "cn", "china-pr": "cn", "colombia": "co",
     "comoros": "km", "congo": "cg", "cook-islands": "ck", "costa-rica": "cr",
     "croatia": "hr", "cuba": "cu", "curacao": "cw", "cyprus": "cy",
     "czech-republic": "cz", "denmark": "dk", "djibouti": "dj",
@@ -655,3 +655,10 @@ def export_all(
     # worldcup_archive/) are frozen since the final. Re-running
     # worldcup.export_worldcup_json would stamp current Elo ratings onto the
     # final snapshot, so the regular export leaves them alone.
+
+    # 2027 Women's World Cup: pre-tournament predictions refresh with each
+    # new batch of results and freeze at kickoff.
+    if gender == "women":
+        from .worldcup2027 import export_worldcup2027_json
+        export_worldcup2027_json(elo, output_dir)
+        print("    worldcup2027.json")

@@ -1617,3 +1617,202 @@ a:hover { color: var(--accent-hover); }
     color: var(--text-tertiary);
     padding: 2px 0;
 }
+
+/* ===== 2027 Women's World Cup ===== */
+.wc-proj-badge {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: #b7791f;
+    border: 1px dashed #d69e2e;
+    padding: 0 4px;
+    border-radius: 3px;
+    margin-left: 5px;
+    cursor: help;
+    white-space: nowrap;
+}
+.wc-playoff-note { max-width: 640px; line-height: 1.5; }
+.wc-playoff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 10px;
+    align-items: center;
+}
+.wc-playoff-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.wc-playoff-group {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    min-width: 62px;
+}
+.wc-playoff-tie { display: inline-flex; align-items: center; gap: 8px; }
+.wc-playoff-vs { color: var(--text-tertiary); font-size: 0.75rem; }
+.wc-playoff-team { display: inline-flex; align-items: center; gap: 4px; color: var(--text-secondary); }
+.wc-playoff-fav { color: var(--text-primary); font-weight: 600; }
+@media (max-width: 480px) {
+    .wc-playoff-row { flex-direction: column; gap: 2px; }
+    .wc-playoff-group { min-width: 0; }
+    .wc-playoff-list { gap: 10px; }
+}
+.wc-method-note {
+    font-size: 0.82rem;
+    color: var(--text-tertiary);
+    line-height: 1.6;
+    max-width: 760px;
+    margin: 28px auto 0;
+    text-align: center;
+}
+
+/* ===== World Cup Banner (rankings page) ===== */
+.wc-banner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: center;
+    padding: 28px 32px;
+    margin-bottom: 32px;
+    border-radius: 16px;
+    background:
+        radial-gradient(circle at 0% 0%, rgba(6, 214, 160, 0.18), transparent 55%),
+        radial-gradient(circle at 100% 100%, rgba(93, 143, 255, 0.18), transparent 55%),
+        linear-gradient(135deg, var(--bg-secondary), var(--bg-surface));
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+.wc-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(6, 214, 160, 0.4), transparent 40%, rgba(93, 143, 255, 0.3));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+}
+.wc-banner-left { min-width: 0; }
+.wc-banner-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+}
+.wc-banner-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+}
+.wc-banner-sub {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin: 0 0 18px;
+}
+.wc-banner-cta {
+    display: inline-block;
+}
+.wc-banner-right { min-width: 0; }
+.wc-banner-right-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+.wc-banner-favorites {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.wc-banner-favorite {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.wc-banner-favorite:hover {
+    transform: translateX(4px);
+    border-color: var(--accent);
+    background: var(--bg-surface);
+}
+.wc-banner-fav-name {
+    flex: 1;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+.wc-banner-fav-pct {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+}
+
+@media (max-width: 760px) {
+    .wc-banner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 22px;
+    }
+    .wc-banner-title { font-size: 1.5rem; }
+}
+
+
+/* ===== Featured nav link ===== */
+.nav-link-featured { color: var(--accent) !important; }
+
+/* ===== Next World Cup matches (rankings page) ===== */
+.wc-next {
+    padding: 18px 24px 14px;
+    margin: -16px 0 32px;
+    border-radius: 16px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+}
+.wc-next-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+.wc-next-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+    font-weight: 600;
+}
+.wc-next-all { font-size: 0.82rem; font-weight: 600; }
+.wc-next-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+}
+.wc-next-match .wc-match-row { margin-bottom: 4px; }
+@media (max-width: 900px) {
+    .wc-next-grid { grid-template-columns: 1fr; }
+    .wc-next { padding: 16px; }
+}
+@media (max-width: 768px) {
+    .wc-next-match:nth-child(n+4) { display: none; }
+}

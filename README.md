@@ -1,6 +1,6 @@
 # Football Elo Ratings
 
-Elo ratings for men's and women's international football (soccer) teams, with an interactive website and an archive of the 2026 World Cup predictions.
+Elo ratings for men's and women's international football (soccer) teams, with an interactive website, 2027 Women's World Cup predictions, and an archive of the 2026 World Cup predictions.
 
 **Live site: [ericsanmiguel.github.io/football_elo](https://ericsanmiguel.github.io/football_elo/)**
 
@@ -27,6 +27,14 @@ Elo ratings for men's and women's international football (soccer) teams, with an
 - Win/draw/loss probabilities, expected goals, and top 6 scorelines
 - Uses the same calibrated Poisson score model as the World Cup simulator
 
+### 2027 Women's World Cup Predictions
+- Linked as **Women's World Cup** in the nav (`#/worldcup2027`)
+- Full tournament simulation (10,000 Monte Carlo iterations) from pure Elo, with a women's score model and the official 32-team bracket
+- **Overview tab:** all 32 teams with Elo and round-by-round probabilities (R16 → Winner)
+- **Groups tab:** 8 groups with finishing-position probabilities and per-match W/D/L bars
+- The three February 2027 play-off places hold each play-off's Elo favorite, marked *proj.*, until the actual winner is in the data
+- Refreshed by the scheduled update; stops updating at kickoff (June 24, 2027)
+
 ### 2026 World Cup Predictions archive (men's only)
 - Frozen since the final (Spain 1–0 Argentina, July 19, 2026) and linked as **Archive** in the nav
 - Opens on the pre-tournament predictions; a date selector steps through the snapshots saved after each match day, up to the final
@@ -50,6 +58,8 @@ Uses the [World Football Elo Rating](https://www.eloratings.net/about) formula:
 | W | Actual result: win = 1, draw = 0.5, loss = 0 (shootouts count as draws) |
 
 World Cup predictions use an **Elo-calibrated Poisson score model**: expected goals per team are `λ = 1.2414 × exp(0.002174 × dr − 5.246e-7 × dr²)`, with goals sampled from independent Poisson distributions. The quadratic term tempers expected goals at extreme rating gaps. Parameters are calibrated by Poisson GLM on 64,202 team-match records from men's internationals since 1990.
+
+The 2027 Women's World Cup simulation uses pure Elo and its own Poisson fit, `λ = 1.2760 × exp(0.002026 × dr − 4.496e-7 × dr²)`, estimated on women's internationals since 1990 in which both teams were rated 1700+ before kickoff (World Cup matches excluded), with `σ = 120`. This combination gives the lowest Brier score on the 2015, 2019 and 2023 Women's World Cups among the specifications tried.
 
 For the 2026 simulation, base Elo is blended with a **squad-strength index** built from age-corrected Transfermarkt market values: `R_composite = R_Elo + β × z_squad × σ_Elo`, with `β = 0.25` calibrated on 2018+2022 men's World Cup hindcasts. Each Monte Carlo draw also samples team ratings from `N(μ, σ²)` with `σ = 120` Elo points to reflect rating uncertainty.
 
@@ -109,6 +119,7 @@ football_elo/
 │   ├── output.py              # CSV/markdown/PNG output
 │   ├── web_export.py          # JSON export for website
 │   ├── worldcup.py            # 2026 WC simulation
+│   ├── worldcup2027.py        # 2027 Women's WC simulation
 │   ├── player_strength.py     # Age-corrected Transfermarkt values
 │   ├── squad_strength.py      # Squad aggregation and z-normalization
 │   ├── calibrate_poisson.py   # Poisson GLM calibration of the score model

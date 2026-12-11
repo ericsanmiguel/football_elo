@@ -94,6 +94,15 @@ export async function render(container) {
         <h3>Calibration</h3>
         <p>The parameters <code>&beta;</code> and <code>&sigma;</code> are set by grid search to minimize pooled multiclass Brier score across the 2018 and 2022 men's World Cup match outcomes. The deployed values are <strong>&beta; = 0.25</strong> and <strong>&sigma; = 120</strong> Elo points.</p>
 
+        <h2>2027 Women's World Cup Predictions</h2>
+        <p>The 2027 Women's World Cup predictions use the same Monte Carlo structure (10,000 simulations) with the 32-team format: eight groups of four, the top two in each group reach the Round of 16, and the knockout rounds follow the official FIFA bracket. Three differences from the 2026 men's simulation:</p>
+        <ol style="color:var(--text-secondary);line-height:2;padding-left:20px">
+            <li><strong>Team strength is Elo alone.</strong> There is no squad-strength adjustment.</li>
+            <li><strong>Women's score model.</strong> The Poisson parameters are fit on women's internationals since 1990 in which both teams were rated 1700 or higher before kickoff (2,768 matches, World Cup matches excluded): <code>&mu; = 1.28</code>, <code>c = 2.03 &times; 10<sup>&minus;3</sup></code>, <code>c<sub>2</sub> = &minus;4.50 &times; 10<sup>&minus;7</sup></code>. A fit on all women's internationals is steeper (<code>&mu; = 1.57</code>, <code>c = 2.68 &times; 10<sup>&minus;3</sup></code>) because lopsided qualifiers dominate it, and it predicts too few draws for World Cup matches (12% against 17% observed in 2015&ndash;2023).</li>
+            <li><strong>Play-off places.</strong> Three places are decided in the February 2027 inter-confederation play-offs. Until each play-off is played, its Elo favorite is placed in the group as the projected qualifier; the actual winner replaces it once the result is in the data.</li>
+        </ol>
+        <p>Rating uncertainty is <strong>&sigma; = 120</strong> Elo points, which gives the lowest pooled Brier score on the 168 matches of the 2015, 2019 and 2023 Women's World Cups for this score model. Brazil, as host, gets the +50 home advantage in every match. The predictions refresh as new results come in and stop updating at kickoff on June 24, 2027.</p>
+
         <h2>Data Sources</h2>
         <p>Match data is provided by Mart J&uuml;risoo (CC0 public domain):</p>
         <ul style="color:var(--text-secondary);line-height:2;padding-left:20px">

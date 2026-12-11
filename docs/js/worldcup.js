@@ -300,7 +300,7 @@ function buildRankingsTable(sorted, flags, ctx) {
     return table;
 }
 
-function eloCell(elo, minElo, maxElo) {
+export function eloCell(elo, minElo, maxElo) {
     const intensity = maxElo > minElo
         ? Math.max(0, Math.min(1, (elo - minElo) / (maxElo - minElo)))
         : 0.5;
@@ -439,7 +439,7 @@ function toggleGroup(groupName) {
     }
 }
 
-function pctCell(pct, highlight = false) {
+export function pctCell(pct, highlight = false) {
     const intensity = Math.min(pct / 30, 1);
     const bg = `rgba(6, 214, 160, ${intensity * 0.35})`;
     return el('td', {
@@ -463,7 +463,7 @@ function indexCell(value, highlight = false) {
     });
 }
 
-function probCell(pct, isElim = false) {
+export function probCell(pct, isElim = false) {
     const intensity = Math.min(pct / 50, 1) * 0.3;
     const color = isElim ? `rgba(239, 68, 68, ${intensity})` : `rgba(6, 214, 160, ${intensity})`;
     return el('td', {
@@ -473,7 +473,7 @@ function probCell(pct, isElim = false) {
     });
 }
 
-function slugify(name) {
+export function slugify(name) {
     return name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
         .toLowerCase().trim().replace(/[^\w\s-]/g, '')
         .replace(/[\s_]+/g, '-').replace(/-+/g, '-');
